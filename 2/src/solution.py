@@ -5,5 +5,20 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
 # BEGIN (write your solution here)
+class Base(DeclarativeBase): pass
 
+class Book(Base):
+    __tablename__ = "books"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    title: Mapped[str] = mapped_column(String(256), unique=True)
+    author: Mapped[str] = mapped_column(String(128))
+    published_date: Mapped[datetime.date] = mapped_column(Date)
+    pages: Mapped[int] = mapped_column()
+    genre: Mapped[str] = mapped_column(String(64))
+    rating: Mapped[float] = mapped_column(Float())
+    
+    __table_args__ = (
+        CheckConstraint("rating BETWEEN 1 AND 10", name="ck_book_rating_range"),
+    )
+  
 # END

@@ -17,6 +17,22 @@ class Book(Base):
 
 # BEGIN (write your solution here)
 # BEGIN (write your solution here)
-
+def add_books(engine):
+    book1 = Book(
+        title='To Kill a Mockingbird',
+        author='Harper Lee',
+        published_year=1960
+        )
+    book2 = Book(
+            title='1984',
+            author='George Orwell',
+            published_year=1949
+            )
+    Session = sessionmaker(engine)
+    with Session() as session: 
+        with session.begin():
+            session.add(book1)
+            session.add(book2) 
+            
 # END
 
